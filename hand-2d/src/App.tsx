@@ -12,7 +12,7 @@ export default function App() {
     (window as unknown as { sim: Simulator }).sim = sim;
     const q = new URLSearchParams(location.search);
     const g = q.get('g') && byId(q.get('g')!);
-    if (g) sim.select(g, q.get('play') !== '0');
+    if (g) setTimeout(() => sim.select(g, q.get('play') !== '0'), 0);
     let last = performance.now(), raf = 0;
     const loop = (t: number) => { sim.tick((t - last) / 1000); last = t; raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
